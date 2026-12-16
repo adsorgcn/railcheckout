@@ -1,0 +1,36 @@
+{
+  "name": "railcheckout-api",
+  "main": "src/app.mjs",
+  "compatibility_date": "2026-11-01",
+  "triggers": {
+    "crons": ["*/2 * * * *"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "railcheckout-db",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "railcheckout-files"
+    }
+  ],
+  "vars": {
+    "SITE_BASE": "https://pay.example.com",
+    "ORIGIN_ALLOWLIST": "https://example.com",
+    "USD_CNY_RATE": "7.2",
+    "CARD_MODE": "test",
+    "CARD_SKU_MAP": "{\"desk-pack\":\"prod_REPLACE_ME\",\"annual-seat\":\"prod_REPLACE_ME\"}",
+    "ALIPAY_APP_ID": "",
+    "ALIPAY_SELLER_ID": "",
+    "ALIPAY_GATEWAY_URL": "https://openapi.alipay.com/gateway.do",
+    "ALIPAY_CALLBACK_URL": "https://pay.example.com/hooks/alipay",
+    "USDT_TRON_ADDRESS": "",
+    "USDT_TON_ADDRESS": "",
+    "BEPUSDT_URL": "",
+    "BEPUSDT_CURRENCIES": "USDT,USDC"
+  }
+}
