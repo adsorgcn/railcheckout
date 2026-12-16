@@ -1,0 +1,5 @@
+# 收款：注册技能 railcheckout 与离线分页取书工具 railcheckout_book（随包携带 starter 与工程书，零联网，不碰密钥）
+- insert:
+    - id: railcheckout
+      name: 'railcheckout'
+      config: {}

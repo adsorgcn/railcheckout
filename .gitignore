@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.cloudflare/
+.env
+.env.*
+.DS_Store
+starter/_gitignore
+site/node_modules/
+site/dist/
+site/.astro/

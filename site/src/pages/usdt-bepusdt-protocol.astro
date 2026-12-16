@@ -1,0 +1,38 @@
+---
+import DocLayout from "../layouts/DocLayout.astro";
+---
+<DocLayout
+  title="Self-Custody USDT on Cloudflare Workers (TRC-20, TON & BEpusdt) | RailCheckout"
+  description="Zero-VPS Tron TRC-20 and Telegram TON USDT on-chain verification with atomic decimal prefix truncation, inline SVG QR codes, and 11-chain BEpusdt gateway support."
+  canonicalPath="/usdt-bepusdt-protocol/"
+>
+  <article class="space-y-7 max-w-3xl">
+    <p class="text-xs font-mono uppercase tracking-widest text-emerald-400">Unstoppable Crypto Rail</p>
+    <h1 class="text-3xl font-bold text-white">Zero-VPS Self-Custody USDT (Tron TRC-20 + TON) &amp; 11-Chain BEpusdt Protocol</h1>
+    <p class="text-slate-300 leading-relaxed">
+      Every indie founder eventually faces a Stripe rejection, a Merchant of Record category restriction, or a regional KYC delay.
+      RailCheckout builds a dual-tier self-custody crypto rail directly into the Cloudflare Worker so any project can accept global payments on day one.
+    </p>
+
+    <h2 class="text-xl font-bold text-white">Tier A: Zero-VPS Direct On-Chain Verification (Tron + TON)</h2>
+    <ul class="list-disc pl-5 space-y-2 text-slate-300">
+      <li><strong>Wallet-only setup:</strong> Configure <code class="text-white">USDT_TRON_ADDRESS</code> (<code class="text-white">T...</code>) or <code class="text-white">USDT_TON_ADDRESS</code> (<code class="text-white">UQ...</code>). Zero private keys ever touch the Worker.</li>
+      <li><strong>Atomic prefix truncation matching:</strong> Following BEpusdt's hardened matching model, 6-decimal on-chain units are integer-divided to 2-decimal cents without rounding (<code class="text-white">29.009999</code> matches <code class="text-white">29.00</code>, <code class="text-white">28.999999</code> rejects, and <code class="text-white">29.00</code> never swallows <code class="text-white">29.01</code>).</li>
+      <li><strong>Zero-dependency inline SVG QR:</strong> <code class="text-white">starter/src/qr.mjs</code> implements an ISO/IEC 18004 GF(256) Reed-Solomon QR matrix generator in pure JS so no buyer wallet address is ever leaked to a third-party QR image API.</li>
+    </ul>
+
+    <h2 class="text-xl font-bold text-white">Tier B: Native 11-Chain BEpusdt Gateway Adapter</h2>
+    <p class="text-slate-300 leading-relaxed">
+      Merchants running <a href="https://github.com/v03413/bepusdt" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline">BEpusdt ↗</a>
+      unlock USDT and USDC across Tron, TON, Base, Arbitrum, BSC, Polygon, Solana, Ethereum, X-Layer, and Aptos.
+      RailCheckout includes a pure-JS RFC 1321 MD5 implementation verified against BEpusdt's official test vector
+      (<code class="text-emerald-300">1cd4b52df5587cfb1968b0c0c6e156cd</code>) and strictly ignores <code class="text-white">status: 1</code>
+      per-minute waiting heartbeats, unlocking goods exclusively on signed <code class="text-white">status === 2</code> callbacks.
+    </p>
+
+    <div class="p-5 rounded-xl border border-slate-800 bg-[#0d1117] text-sm text-slate-300">
+      Compare self-custody crypto vs Stripe and Merchant of Record platforms on
+      <a href="https://railcheckout.com/stripe-alternative/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline font-semibold">RailCheckout.com/stripe-alternative/ ↗</a>.
+    </div>
+  </article>
+</DocLayout>

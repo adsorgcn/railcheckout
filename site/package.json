@@ -1,0 +1,26 @@
+{
+  "name": "railcheckout-companion-site",
+  "version": "1.0.2",
+  "private": true,
+  "type": "module",
+  "description": "Developer & AI agent technical companion reference for RailCheckout (https://adsorgcn.github.io/railcheckout/).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:site": "node scripts/check-site.mjs"
+  },
+  "license": "MIT",
+  "author": "Eastsoft Inc.",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@fontsource/ibm-plex-sans": "^5.2.6",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.5"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

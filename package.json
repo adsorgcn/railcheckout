@@ -1,0 +1,79 @@
+{
+  "name": "railcheckout",
+  "version": "1.0.2",
+  "description": "Zero-dependency three-rail edge checkout for Cloudflare Workers + D1 + R2: global USD cards (Creem MoR), China CNY (Alipay WebCrypto RSA2), and self-custody USDT (zero-VPS Tron TRC-20 & TON direct on-chain, or 11-chain BEpusdt). Also a DeepSeek Harness plugin: say 接收款 and your AI deploys everything to your own Cloudflare.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "railcheckout": "bin/railcheckout.mjs"
+  },
+  "files": [
+    "lib/",
+    "bin/",
+    "skills/",
+    "books/",
+    "starter/",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/run.mjs",
+    "prepack": "node scripts/pack-gitignore.mjs add",
+    "postpack": "node scripts/pack-gitignore.mjs remove"
+  },
+  "engines": {
+    "node": ">=22.23.4",
+    "dsh": ">=0.2.1-rc.5 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "收款",
+    "接收款",
+    "payments",
+    "checkout",
+    "payment-rails",
+    "merchant-of-record",
+    "stripe-alternative",
+    "lemon-squeezy-alternative",
+    "creem",
+    "alipay",
+    "usdt",
+    "bepusdt",
+    "cloudflare-workers",
+    "cloudflare-d1",
+    "cloudflare-cf",
+    "ai-agent",
+    "claude-code"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Eastsoft Inc.",
+    "url": "https://railcheckout.com"
+  },
+  "homepage": "https://railcheckout.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adsorgcn/railcheckout.git"
+  },
+  "bugs": {
+    "url": "https://github.com/adsorgcn/railcheckout/issues"
+  }
+}

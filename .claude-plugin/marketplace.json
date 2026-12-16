@@ -1,0 +1,17 @@
+{
+  "name": "railcheckout",
+  "description": "RailCheckout: zero-dependency three-rail Cloudflare Workers checkout (Creem USD, Alipay CNY, and Self-Custody USDT). One sentence for your AI agent to configure and deploy.",
+  "owner": {
+    "name": "Eastsoft Inc.",
+    "url": "https://railcheckout.com"
+  },
+  "plugins": [
+    {
+      "name": "railcheckout",
+      "source": "./",
+      "description": "Say \"add checkout\" or 接收款 and Claude provisions and deploys a zero-dependency three-rail Cloudflare Workers + D1 + R2 checkout (Creem USD, Alipay RSA2 CNY, and zero-VPS Tron/TON or 11-chain BEpusdt USDT) to your own Cloudflare account.",
+      "category": "development",
+      "tags": ["payments", "checkout", "cloudflare-workers", "creem", "alipay", "usdt", "收款"]
+    }
+  ]
+}

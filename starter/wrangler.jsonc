@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "railcheckout-api",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "triggers": {
+    "crons": ["*/2 * * * *"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "railcheckout-db",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FILES_BUCKET",
+      "bucket_name": "railcheckout-files"
+    }
+  ],
+  "vars": {
+    "PUBLIC_BASE": "https://pay.example.com",
+    "ALLOWED_ORIGINS": "https://example.com,https://www.example.com",
+    "CREEM_MODE": "test",
+    "CREEM_PRODUCTS": "{\"cli_bundle\":\"prod_REPLACE_ME\",\"studio_license\":\"prod_REPLACE_ME\"}",
+    "ALIPAY_APP_ID": "",
+    "ALIPAY_GATEWAY": "https://openapi.alipay.com/gateway.do",
+    "ALIPAY_NOTIFY_URL": "https://pay.example.com/pay/alipay/notify",
+    "USDT_TRON_ADDRESS": "",
+    "USDT_TON_ADDRESS": "",
+    "BEPUSDT_URL": "",
+    "BEPUSDT_CURRENCIES": "USDT,USDC"
+  }
+}

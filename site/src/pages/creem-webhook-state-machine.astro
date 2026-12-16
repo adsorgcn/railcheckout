@@ -1,0 +1,29 @@
+---
+import DocLayout from "../layouts/DocLayout.astro";
+---
+<DocLayout
+  title="Creem Merchant of Record Webhook State Machine on Workers | RailCheckout"
+  description="Handling Creem checkout.completed, out-of-order refund.created race conditions, and dispute.created chargeback freezing on Cloudflare Workers + D1."
+  canonicalPath="/creem-webhook-state-machine/"
+>
+  <article class="space-y-7 max-w-3xl">
+    <p class="text-xs font-mono uppercase tracking-widest text-emerald-400">Global USD Rail</p>
+    <h1 class="text-3xl font-bold text-white">Creem MoR Webhook State Machine: Race Guards &amp; Chargeback Freezing</h1>
+    <p class="text-slate-300 leading-relaxed">
+      As a Merchant of Record, Creem handles global sales tax, VAT, and card compliance without requiring a US LLC.
+      To run reliably at the edge on Cloudflare Workers + D1, RailCheckout enforces four invariants in <code class="text-white">starter/src/rails/creem.mjs</code>:
+    </p>
+
+    <ol class="list-decimal pl-5 space-y-3 text-slate-300">
+      <li><strong>Explicit <code class="text-white">CREEM_MODE</code> isolation:</strong> Test and live API keys can share prefixes; mode selection is strictly controlled by <code class="text-white">CREEM_MODE</code> (<code class="text-white">test</code> vs <code class="text-white">live</code>).</li>
+      <li><strong>Prefix-tolerant constant-time HMAC:</strong> <code class="text-white">verifyCreemWebhookSig()</code> normalizes lengths via SHA-256 digest comparison and accepts secrets with or without the <code class="text-white">whsec_</code> prefix.</li>
+      <li><strong>Out-of-order refund race guard:</strong> If <code class="text-white">refund.created</code> arrives before a delayed <code class="text-white">checkout.completed</code> retry, D1 checks accumulated cents in <code class="text-white">rail_refunds</code> and settles directly to <code class="text-white">REFUNDED</code>.</li>
+      <li><strong>Automatic <code class="text-white">dispute.created</code> freeze:</strong> Chargeback disputes immediately transition <code class="text-white">PAID</code> orders to <code class="text-white">DISPUTED</code>, revoking R2 file downloads and order recovery while alerting the merchant on Telegram.</li>
+    </ol>
+
+    <div class="p-5 rounded-xl border border-slate-800 bg-[#0d1117] text-sm text-slate-300">
+      Read the full Merchant of Record and Lemon Squeezy alternative breakdown on
+      <a href="https://railcheckout.com/lemon-squeezy-alternative/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline font-semibold">RailCheckout.com/lemon-squeezy-alternative/ ↗</a>.
+    </div>
+  </article>
+</DocLayout>

@@ -1,0 +1,58 @@
+---
+import DocLayout from "../layouts/DocLayout.astro";
+---
+<DocLayout
+  title="cloudflare.config.ts & Cloudflare cf CLI for Payment Workers | RailCheckout"
+  description="How RailCheckout uses Cloudflare's typed cloudflare.config.ts and cf CLI alongside wrangler.jsonc to automate D1, R2, Cron sweeps, and WAF webhook skip rules."
+  canonicalPath="/cloudflare-cf-config/"
+>
+  <article class="space-y-7 max-w-3xl">
+    <p class="text-xs font-mono uppercase tracking-widest text-emerald-400">Cloudflare CLI Architecture</p>
+    <h1 class="text-3xl font-bold text-white">Typed cloudflare.config.ts + Automated WAF Webhook Protection via cf CLI</h1>
+    <p class="text-slate-300 leading-relaxed">
+      Legacy payment templates force developers to manually run Wrangler commands, copy database UUIDs out of ASCII tables,
+      and click through the Cloudflare dashboard to stop Bot Fight Mode from blocking payment webhooks.
+      <a href="https://railcheckout.com/cloudflare-workers-checkout/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline">RailCheckout's Cloudflare Workers architecture ↗</a>
+      ships native support for Cloudflare's agent-first <code class="text-white">cf</code> CLI while maintaining full backward compatibility with <code class="text-white">wrangler.jsonc</code>.
+    </p>
+
+    <h2 class="text-xl font-bold text-white">1. Dual Configuration Without Migration Friction</h2>
+    <p class="text-slate-300 leading-relaxed">
+      In Cloudflare's official CLI specification, <code class="text-white">cf deploy</code> reads <code class="text-white">cloudflare.config.ts</code>
+      and stops in non-interactive sessions if only <code class="text-white">wrangler.jsonc</code> exists, whereas Wrangler only reads <code class="text-white">wrangler.jsonc</code>.
+      RailCheckout ships both files synchronized out of the box:
+    </p>
+    <pre class="p-4 rounded-xl bg-[#0d1117] border border-slate-800 text-xs text-emerald-300 overflow-x-auto">{`import { bindings, defineConfig, triggers } from "cf/config";
+import * as entrypoint from "./src/worker.mjs" with { type: "cf-worker" };
+
+export default defineConfig(({ mode }) => ({
+  worker: {
+    name: mode === "production" ? "railcheckout-api" : \`railcheckout-api-\${mode}\`,
+    entrypoint,
+    compatibilityDate: "2026-11-01",
+    env: {
+      DB: bindings.d1({ name: "railcheckout-db" }),
+      FILES_BUCKET: bindings.r2({ name: "railcheckout-files" }),
+      CREEM_API_KEY: bindings.secret(),
+      CREEM_WEBHOOK_SECRET: bindings.secret(),
+      TICKET_SECRET: bindings.secret(),
+    },
+    triggers: [triggers.scheduled({ schedule: "*/2 * * * *" })],
+  },
+}));`}</pre>
+
+    <h2 class="text-xl font-bold text-white">2. Eliminating the #1 Webhook Failure: Bot Fight Mode</h2>
+    <p class="text-slate-300 leading-relaxed">
+      When Creem, Alipay, or BEpusdt delivers an asynchronous server-to-server payment notification, Cloudflare Bot Fight Mode frequently
+      challenges non-browser user agents with HTTP 403. Because <code class="text-white">cf</code> exposes over 2,900 Cloudflare API operations
+      with pure JSON on standard output, the bundled <code class="text-white">starter/AGENTS.md</code> instructs your coding agent to discover
+      and apply a scoped WAF skip rule automatically for <code class="text-white">/pay/creem/webhook</code>, <code class="text-white">/pay/alipay/notify</code>,
+      and <code class="text-white">/pay/usdt/notify</code>.
+    </p>
+
+    <div class="p-5 rounded-xl border border-emerald-500/30 bg-emerald-950/20 text-sm text-slate-200">
+      Compare global payment rail fees and no-company onboarding options on the main
+      <a href="https://railcheckout.com/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline font-semibold">RailCheckout.com comparison matrix ↗</a>.
+    </div>
+  </article>
+</DocLayout>

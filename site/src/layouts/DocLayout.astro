@@ -1,0 +1,115 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, canonicalPath, jsonLd } = Astro.props;
+const base = "/railcheckout";
+const canonical = `https://adsorgcn.github.io${base}${canonicalPath}`;
+
+const navItems = [
+  { href: `${base}/`, label: "Agent Setup" },
+  { href: `${base}/cloudflare-cf-config/`, label: "cf & cloudflare.config.ts" },
+  { href: `${base}/alipay-webcrypto-rsa2/`, label: "WebCrypto Alipay RSA2" },
+  { href: `${base}/usdt-bepusdt-protocol/`, label: "Self-Custody USDT & BEpusdt" },
+  { href: `${base}/creem-webhook-state-machine/`, label: "Creem Webhook Guard" },
+];
+
+const defaultSchema = jsonLd ?? {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: title,
+  description,
+  url: canonical,
+  author: { "@type": "Organization", name: "Eastsoft Inc.", url: "https://railcheckout.com" },
+  isPartOf: { "@type": "WebSite", name: "RailCheckout Technical Reference", url: "https://adsorgcn.github.io/railcheckout/" },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(defaultSchema)} />
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#090c10] text-[#e6edf3] antialiased selection:bg-emerald-500/30">
+    <header class="border-b border-slate-800/80 bg-[#0d1117]/90 backdrop-blur sticky top-0 z-30">
+      <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+        <a href={`${base}/`} class="flex items-center gap-2.5 font-semibold tracking-tight text-white">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <span>RailCheckout</span>
+          <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-emerald-300 border border-slate-700">Spec &amp; Agent Docs</span>
+        </a>
+        <div class="flex items-center gap-4 text-sm">
+          <a
+            href="https://railcheckout.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-semibold hover:bg-emerald-400 transition"
+          >
+            RailCheckout.com Official Site ↗
+          </a>
+          <a
+            href="https://github.com/adsorgcn/railcheckout"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-slate-300 hover:text-white transition hidden sm:inline"
+          >
+            GitHub ↗
+          </a>
+        </div>
+      </div>
+      <nav aria-label="Technical sections" class="border-t border-slate-800/60 bg-[#0b0f15]">
+        <div class="max-w-5xl mx-auto px-5 py-2.5 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-mono text-slate-400">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                "hover:text-emerald-300 transition",
+                canonical.endsWith(item.href) ? "text-emerald-400 font-semibold" : "",
+              ]}
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-5 py-12">
+      <slot />
+    </main>
+
+    <footer class="border-t border-slate-800/80 bg-[#0b0f15] py-10 text-xs text-slate-400">
+      <div class="max-w-5xl mx-auto px-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-slate-300 font-medium">RailCheckout Developer &amp; Agent Protocol Companion</p>
+          <p class="mt-1">MIT License, Copyright (c) 2026 Eastsoft Inc. Zero runtime dependencies on Cloudflare Workers + D1 + R2.</p>
+        </div>
+        <div class="flex flex-wrap gap-4">
+          <a href="https://railcheckout.com/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">Official Product Site ↗</a>
+          <a href="https://railcheckout.com/stripe-alternative/" target="_blank" rel="noopener noreferrer" class="hover:text-white">Stripe Alternative Guide ↗</a>
+          <a href="https://railcheckout.com/merchant-of-record/" target="_blank" rel="noopener noreferrer" class="hover:text-white">MoR Comparison ↗</a>
+          <a href="https://www.npmjs.com/package/railcheckout" target="_blank" rel="noopener noreferrer" class="hover:text-white">npm railcheckout ↗</a>
+          <a href={`${base}/llms.txt`} class="hover:text-white">llms.txt</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

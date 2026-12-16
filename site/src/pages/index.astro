@@ -1,0 +1,118 @@
+---
+import DocLayout from "../layouts/DocLayout.astro";
+
+const base = "/railcheckout";
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  name: "RailCheckout",
+  version: "1.0.2",
+  programmingLanguage: ["JavaScript", "TypeScript", "SQL"],
+  runtimePlatform: "Cloudflare Workers + D1 + R2",
+  codeRepository: "https://github.com/adsorgcn/railcheckout",
+  url: "https://adsorgcn.github.io/railcheckout/",
+  mainEntityOfPage: "https://railcheckout.com/",
+  license: "https://opensource.org/licenses/MIT",
+  description: "Agent-deployed zero-dependency three-rail payment Worker for Cloudflare Workers + D1 + R2 (Creem USD, Alipay WebCrypto RSA2 CNY, and Self-Custody USDT).",
+};
+---
+<DocLayout
+  title="RailCheckout Agent Integration & CLI Reference | Cloudflare Workers Multi-Rail Checkout"
+  description="Technical reference for deploying RailCheckout via DeepSeek Harness, Claude Code, WorkBuddy, CodeBuddy, and Cloudflare cf CLI with zero runtime dependencies."
+  canonicalPath="/"
+  jsonLd={schema}
+>
+  <div class="space-y-10">
+    <section class="border border-slate-800 rounded-2xl bg-[#0d1117] p-7 sm:p-9">
+      <p class="text-xs font-mono uppercase tracking-widest text-emerald-400">Agent-Native Edge Payment Infrastructure</p>
+      <h1 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-white">
+        One Sentence to Your Coding Agent. Three Global Payment Rails on Cloudflare Workers.
+      </h1>
+      <p class="mt-4 text-slate-300 leading-relaxed max-w-3xl">
+        RailCheckout ships a zero-dependency Cloudflare Worker + D1 + R2 starter paired with a validated
+        <code class="text-emerald-300">::ILANG::v5.0</code> engineering book. Instead of following manual database and WAF tutorials,
+        tell your AI agent what digital product or SaaS pass you sell. For interactive rail comparisons and Merchant of Record fee breakdowns,
+        visit the main <a href="https://railcheckout.com/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline font-medium">RailCheckout.com official platform ↗</a>.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href="https://railcheckout.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-semibold text-sm hover:bg-emerald-400 transition"
+        >
+          Explore RailCheckout.com ↗
+        </a>
+        <a
+          href="https://github.com/adsorgcn/railcheckout"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-5 py-2.5 rounded-xl border border-slate-700 bg-slate-900 text-slate-200 font-mono text-sm hover:border-slate-500 transition"
+        >
+          npx railcheckout init my-checkout ↗
+        </a>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold text-white">One-Sentence Agent Commands by Runtime</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="p-5 rounded-xl border border-slate-800 bg-[#0d1117]">
+          <h3 class="font-semibold text-emerald-300 font-mono text-sm">DeepSeek Harness (DSH Plugin)</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Add plugin <code class="text-white">railcheckout</code> in the DSH sidebar. It registers the <code class="text-white">railcheckout</code> skill
+            and the offline paginated reader <code class="text-white">railcheckout_book</code> (8,000-char pages). Then say:
+          </p>
+          <pre class="mt-3 p-3 rounded-lg bg-black/60 border border-slate-800 text-xs text-emerald-300 overflow-x-auto">接收款：给我的网站加上收款，软件买断 29 刀</pre>
+        </div>
+
+        <div class="p-5 rounded-xl border border-slate-800 bg-[#0d1117]">
+          <h3 class="font-semibold text-sky-300 font-mono text-sm">Claude Code &amp; CodeBuddy</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Install directly from the repository plugin manifest, then describe your product and pricing in one sentence:
+          </p>
+          <pre class="mt-3 p-3 rounded-lg bg-black/60 border border-slate-800 text-xs text-sky-300 overflow-x-auto">/plugin marketplace add adsorgcn/railcheckout
+/plugin install railcheckout@railcheckout</pre>
+        </div>
+
+        <div class="p-5 rounded-xl border border-slate-800 bg-[#0d1117]">
+          <h3 class="font-semibold text-amber-300 font-mono text-sm">Codex, Hermes &amp; Gemini CLI</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Initialize the Worker starter into an empty folder and launch your agent inside it (<code class="text-white">AGENTS.md</code> loads automatically):
+          </p>
+          <pre class="mt-3 p-3 rounded-lg bg-black/60 border border-slate-800 text-xs text-amber-300 overflow-x-auto">npx railcheckout init checkout</pre>
+        </div>
+
+        <div class="p-5 rounded-xl border border-slate-800 bg-[#0d1117]">
+          <h3 class="font-semibold text-purple-300 font-mono text-sm">Template Copy Automatic Wiring</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Built your storefront with <a href="https://templatecopy.com/" target="_blank" rel="noopener noreferrer" class="underline text-purple-300">Template Copy ↗</a>?
+            Your agent detects <code class="text-white">src/site.config.ts</code> and fills in the live checkout endpoint automatically.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold text-white">Protocol &amp; Cryptographic Deep Dives</h2>
+      <div class="grid sm:grid-cols-2 gap-4 text-sm">
+        <a href={`${base}/cloudflare-cf-config/`} class="block p-5 rounded-xl border border-slate-800 bg-[#0d1117] hover:border-emerald-500/60 transition">
+          <h3 class="font-semibold text-white">1. cloudflare.config.ts &amp; cf CLI Automation</h3>
+          <p class="mt-1.5 text-slate-400">Typed D1, R2, secret bindings, scheduled Cron sweeps, and automated WAF Bot Fight Mode skip rules for webhook routes.</p>
+        </a>
+        <a href={`${base}/alipay-webcrypto-rsa2/`} class="block p-5 rounded-xl border border-slate-800 bg-[#0d1117] hover:border-emerald-500/60 transition">
+          <h3 class="font-semibold text-white">2. Zero-SDK WebCrypto Alipay RSA2</h3>
+          <p class="mt-1.5 text-slate-400">ASN.1 DER wrapping from raw non-Java PKCS#1 to PKCS#8 inside crypto.subtle, stateless tickets, and TRADE_CLOSED refund revocation.</p>
+        </a>
+        <a href={`${base}/usdt-bepusdt-protocol/`} class="block p-5 rounded-xl border border-slate-800 bg-[#0d1117] hover:border-emerald-500/60 transition">
+          <h3 class="font-semibold text-white">3. Self-Custody USDT &amp; 11-Chain BEpusdt</h3>
+          <p class="mt-1.5 text-slate-400">Zero-VPS Tron TRC-20 and Telegram TON atomic decimal prefix matching, inline SVG QR generation, and official BEpusdt MD5 vectors.</p>
+        </a>
+        <a href={`${base}/creem-webhook-state-machine/`} class="block p-5 rounded-xl border border-slate-800 bg-[#0d1117] hover:border-emerald-500/60 transition">
+          <h3 class="font-semibold text-white">4. Creem MoR Webhook State Machine</h3>
+          <p class="mt-1.5 text-slate-400">Constant-time whsec_ verification, out-of-order refund race protection, and automatic dispute.created chargeback freezing.</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</DocLayout>
