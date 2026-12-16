@@ -24,9 +24,9 @@ import DocLayout from "../../layouts/DocLayout.astro";
       许多简陋的支付宝脚本只监听 <code class="text-white">TRADE_SUCCESS</code>，对 <code class="text-white">TRADE_CLOSED</code> 回调置之不理。一旦买家申请全额退款，D1 里的订单状态依然停留在已付款，买家退完钱还能反复下载 R2 里的付费文件。RailCheckout 严格校验 <code class="text-white">TRADE_CLOSED</code> 与 <code class="text-white">refund_fee</code> 通知签名，一旦全额退款立即将订单原子更新为 <code class="text-white">REFUNDED</code>，后续下载与订单找回瞬间返回 HTTP 403。
     </p>
 
-    <h2 class="text-xl font-bold text-white">3. 独立 TICKET_SECRET 无状态预下单防刷</h2>
+    <h2 class="text-xl font-bold text-white">3. 独立 SIGNING_SECRET 无状态预下单防刷</h2>
     <p class="text-slate-300 leading-relaxed">
-      访客点击支付宝付款按钮时，Worker 先用独立 32 字节高熵 <code class="text-white">TICKET_SECRET</code>（严禁复用 RSA 私钥）签发 30 分钟有效的 HMAC-SHA256 预下单票据，只有真人跳转打开确认页时才真正落库 D1，彻底防住爬虫恶意刷爆订单表。
+      访客点击支付宝付款按钮时，Worker 先用独立 32 字节高熵 <code class="text-white">SIGNING_SECRET</code>（严禁复用 RSA 私钥）签发 30 分钟有效的 HMAC-SHA256 预下单票据，只有真人跳转打开确认页时才真正落库 D1，彻底防住爬虫恶意刷爆订单表。
     </p>
 
     <div class="p-5 rounded-xl border border-slate-800 bg-[#0d1117] text-sm text-slate-300">

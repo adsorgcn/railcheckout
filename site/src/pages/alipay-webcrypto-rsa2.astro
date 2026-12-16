@@ -32,7 +32,7 @@ import DocLayout from "../layouts/DocLayout.astro";
 
     <h2 class="text-xl font-bold text-white">3. Dedicated Stateless Ticket Secrets</h2>
     <p class="text-slate-300 leading-relaxed">
-      Clicking the Alipay button issues a 30-minute HMAC-SHA256 pre-order ticket signed by an independent <code class="text-white">TICKET_SECRET</code>
+      Clicking the Alipay button issues a 30-minute HMAC-SHA256 pre-order ticket signed by an independent <code class="text-white">SIGNING_SECRET</code>
       (never reusing the RSA private key string), inserting into Cloudflare D1 only when a real human loads the confirmation form.
     </p>
 

@@ -31,9 +31,9 @@ export default defineConfig(({ mode }) => ({
     env: {
       DB: bindings.d1({ name: "railcheckout-db" }),
       FILES_BUCKET: bindings.r2({ name: "railcheckout-files" }),
-      CREEM_API_KEY: bindings.secret(),
-      CREEM_WEBHOOK_SECRET: bindings.secret(),
-      TICKET_SECRET: bindings.secret(),
+      CARD_API_KEY: bindings.secret(),
+      CARD_WEBHOOK_SECRET: bindings.secret(),
+      SIGNING_SECRET: bindings.secret(),
     },
     triggers: [triggers.scheduled({ schedule: "*/2 * * * *" })],
   },
@@ -41,7 +41,7 @@ export default defineConfig(({ mode }) => ({
 
     <h2 class="text-xl font-bold text-white">2. 自动消除头号丢单隐患：Bot Fight Mode 拦截回调</h2>
     <p class="text-slate-300 leading-relaxed">
-      当 Creem、支付宝或 BEpusdt 向你的收银域名发送异步服务端 POST 回调时，Cloudflare 默认开启的 Bot Fight Mode 经常把非浏览器请求当成爬虫拦成 HTTP 403，导致买家付了钱却拿不到货。由于 <code class="text-white">cf</code> CLI 以纯 JSON 标准输出暴露了超过 2,900 个官方 API 操作，随包携带的 <code class="text-white">starter/AGENTS.md</code> 会指导你的 AI 智能体自动为 <code class="text-white">/pay/creem/webhook</code>、<code class="text-white">/pay/alipay/notify</code> 与 <code class="text-white">/pay/usdt/notify</code> 三条回调路径添加精准 WAF Skip 豁免规则。
+      当 Creem、支付宝或 BEpusdt 向你的收银域名发送异步服务端 POST 回调时，Cloudflare 默认开启的 Bot Fight Mode 经常把非浏览器请求当成爬虫拦成 HTTP 403，导致买家付了钱却拿不到货。由于 <code class="text-white">cf</code> CLI 以纯 JSON 标准输出暴露了超过 2,900 个官方 API 操作，随包携带的 <code class="text-white">starter/AGENTS.md</code> 会指导你的 AI 智能体自动为 <code class="text-white">/hooks/card</code>、<code class="text-white">/hooks/alipay</code> 与 <code class="text-white">/hooks/usdt</code> 三条回调路径添加精准 WAF Skip 豁免规则。
     </p>
 
     <div class="p-5 rounded-xl border border-emerald-500/30 bg-emerald-950/20 text-sm text-slate-200">

@@ -33,9 +33,9 @@ export default defineConfig(({ mode }) => ({
     env: {
       DB: bindings.d1({ name: "railcheckout-db" }),
       FILES_BUCKET: bindings.r2({ name: "railcheckout-files" }),
-      CREEM_API_KEY: bindings.secret(),
-      CREEM_WEBHOOK_SECRET: bindings.secret(),
-      TICKET_SECRET: bindings.secret(),
+      CARD_API_KEY: bindings.secret(),
+      CARD_WEBHOOK_SECRET: bindings.secret(),
+      SIGNING_SECRET: bindings.secret(),
     },
     triggers: [triggers.scheduled({ schedule: "*/2 * * * *" })],
   },
@@ -46,8 +46,8 @@ export default defineConfig(({ mode }) => ({
       When Creem, Alipay, or BEpusdt delivers an asynchronous server-to-server payment notification, Cloudflare Bot Fight Mode frequently
       challenges non-browser user agents with HTTP 403. Because <code class="text-white">cf</code> exposes over 2,900 Cloudflare API operations
       with pure JSON on standard output, the bundled <code class="text-white">starter/AGENTS.md</code> instructs your coding agent to discover
-      and apply a scoped WAF skip rule automatically for <code class="text-white">/pay/creem/webhook</code>, <code class="text-white">/pay/alipay/notify</code>,
-      and <code class="text-white">/pay/usdt/notify</code>.
+      and apply a scoped WAF skip rule automatically for <code class="text-white">/hooks/card</code>, <code class="text-white">/hooks/alipay</code>,
+      and <code class="text-white">/hooks/usdt</code>.
     </p>
 
     <div class="p-5 rounded-xl border border-emerald-500/30 bg-emerald-950/20 text-sm text-slate-200">

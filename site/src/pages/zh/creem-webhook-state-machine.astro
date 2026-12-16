@@ -15,7 +15,7 @@ import DocLayout from "../../layouts/DocLayout.astro";
     </p>
 
     <ol class="list-decimal pl-5 space-y-3 text-slate-300">
-      <li><strong>显式 <code class="text-white">CREEM_MODE</code> 环境隔离：</strong>测试与正式密钥可能共享相同前缀，运行模式严格由 <code class="text-white">CREEM_MODE</code>（<code class="text-white">test</code> 或 <code class="text-white">live</code>）显式决定，杜绝测试单误走正式扣款。</li>
+      <li><strong>显式 <code class="text-white">CARD_MODE</code> 环境隔离：</strong>测试与正式密钥可能共享相同前缀，运行模式严格由 <code class="text-white">CARD_MODE</code>（<code class="text-white">test</code> 或 <code class="text-white">live</code>）显式决定，杜绝测试单误走正式扣款。</li>
       <li><strong>兼容 <code class="text-white">whsec_</code> 前缀的恒定时间验签：</strong><code class="text-white">verifyCreemWebhookSig()</code> 通过 SHA-256 摘要等长比较彻底消除时序侧信道，并自动兼容带或不带 <code class="text-white">whsec_</code> 前缀的密钥串。</li>
       <li><strong>乱序退款竞态保护：</strong>如果 <code class="text-white">refund.created</code> 早于延迟重试的 <code class="text-white">checkout.completed</code> 抵达，D1 会核对 <code class="text-white">rail_refunds</code> 累计已退美分，直接落成 <code class="text-white">REFUNDED</code>，绝不把已退订单重新复活成可下载状态。</li>
       <li><strong><code class="text-white">dispute.created</code> 拒付秒级冻单：</strong>收到信用卡拒付争议回调时，订单立即从 <code class="text-white">PAID</code> 切换为 <code class="text-white">DISPUTED</code>，秒级切断 R2 文件下载与订单找回接口并推送电报告警。</li>
