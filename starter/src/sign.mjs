@@ -151,10 +151,20 @@ export async function importAlipayPublicKey(text) {
 // Build the sorted canonical key=value query string for Alipay signing.
 export function alipaySignString(params, omit = []) {
   const skip = new Set(Array.isArray(omit) ? omit : [omit]);
-  const keys = Object.keys(params || {})
-    .filter((k) => !skip.has(k) && params[k] !== undefined && params[k] !== null && params[k] !== "")
-    .sort();
-  return keys.map((k) => `${k}=${params[k]}`).join("&");
+  const names = [];
+  for (const name in params || {}) {
+    if (skip.has(name)) continue;
+    const value = params[name];
+    if (value === undefined || value === null || value === "") continue;
+    names.push(name);
+  }
+  names.sort();
+  let out = "";
+  for (const name of names) {
+    if (out) out += "&";
+    out += name + "=" + params[name];
+  }
+  return out;
 }
 
 // Sign Alipay request parameters with RSA-SHA256 and return a Base64 signature.

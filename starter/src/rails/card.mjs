@@ -1,6 +1,6 @@
 import { buildUrl } from "../app.mjs";
 import { findSku, priceUsd } from "../goods.mjs";
-import { toCents } from "../money.mjs";
+import { toCents, fromCents } from "../money.mjs";
 import { sendOwnerAlert } from "../notify.mjs";
 import { page } from "../pages.mjs";
 import { constantTimeEqual, newAccessKey, newOrderId, verifyCardWebhook } from "../sign.mjs";
@@ -42,7 +42,7 @@ function resolveRemoteProduct(sku, env) {
 
 function centsToMoney2(cents) {
   const safe = Math.max(0, Math.trunc(cents));
-  return `${Math.floor(safe / 100)}.${String(safe % 100).padStart(2, "0")}`;
+  return fromCents(safe);
 }
 
 function extractProductCode(obj) {

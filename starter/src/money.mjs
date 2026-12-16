@@ -52,3 +52,11 @@ export function sameTwoDecimalPrefix(expected2dec, chainUnits6dec) {
   if (units <= 0n) return false;
   return units / 10000n === expectedCents;
 }
+
+// Render an integer amount of cents as a two-decimal money string.
+export function fromCents(cents) {
+  const whole = Math.trunc(Math.max(0, Number(cents) || 0));
+  const units = Math.floor(whole / 100);
+  const rest = whole - units * 100;
+  return units + "." + (rest < 10 ? "0" + rest : String(rest));
+}

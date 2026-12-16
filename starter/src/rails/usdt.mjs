@@ -1,6 +1,6 @@
 import { buildUrl } from "../app.mjs";
 import { findSku, priceUsdt } from "../goods.mjs";
-import { sameTwoDecimalPrefix, toCents, toMoney2 } from "../money.mjs";
+import { sameTwoDecimalPrefix, toCents, toMoney2, fromCents } from "../money.mjs";
 import { sendOwnerAlert } from "../notify.mjs";
 import { page } from "../pages.mjs";
 import { renderQrSvg } from "../qr.mjs";
@@ -41,7 +41,7 @@ async function allocateUniqueUsdtAmount(basePrice, chain, address, env) {
   const occupied = new Set(rows.map((amt) => toMoney2(amt)).filter(Boolean));
   for (let offset = 0; offset < 99; offset++) {
     const cents = baseCents + offset;
-    const candidate = `${Math.floor(cents / 100)}.${String(cents % 100).padStart(2, "0")}`;
+    const candidate = fromCents(cents);
     if (!occupied.has(candidate)) return candidate;
   }
   return null;
