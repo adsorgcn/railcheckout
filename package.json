@@ -1,6 +1,6 @@
 {
   "name": "railcheckout",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Zero-dependency three-rail edge checkout for Cloudflare Workers + D1 + R2: global USD cards (Creem MoR), China CNY (Alipay WebCrypto RSA2), and self-custody USDT (zero-VPS Tron TRC-20 & TON direct on-chain, or 11-chain BEpusdt). Also a DeepSeek Harness plugin: say 接收款 and your AI deploys everything to your own Cloudflare.",
   "type": "module",
   "main": "lib/index.js",

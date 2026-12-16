@@ -2,7 +2,7 @@
 
 **三条全球收款轨道，装进一个零依赖 Cloudflare Worker。不要自己研究部署，直接对你的 AI 说一句话，它替你把整套收银台发到你自己的 Cloudflare 账号上。**
 
-[![npm version](https://img.shields.io/npm/v/railcheckout?color=10b981&label=npm%20railcheckout)](https://www.npmjs.com/package/railcheckout)
+[![npm version](https://img.shields.io/npm/v/railcheckout?color=10b981&label=npm%20railcheckout%201.1.0)](https://www.npmjs.com/package/railcheckout)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0ea5e9.svg)](LICENSE)
 [![Runtime: Cloudflare Workers + D1 + R2](https://img.shields.io/badge/Runtime-Cloudflare%20Workers%20%2B%20D1-f59e0b)](https://railcheckout.com)
 
@@ -12,7 +12,7 @@
 接收款：给我的网站加上收款，软件买断 29 刀
 ```
 
-不用手敲建库命令、不用自己转支付宝密钥格式、更不用去 Cloudflare 网页后台找防火墙菜单放行回调。你的 AI 智能体会自己读取随包携带的 `::ILANG::v5.0` 工程书，调用 Cloudflare 官方 [`cf` CLI](https://developers.cloudflare.com/cf/)（或 Wrangler）自动建好 D1 数据库、R2 存储桶与 `/pay/*` 回调免拦规则，把收银入口接回你的前端网站（自动识别并回填 [`templatecopy`](https://templatecopy.com) 的 `src/site.config.ts`），并实测验通未付款 `403` 拦截。
+不用手敲建库命令、不用自己转支付宝密钥格式、更不用去 Cloudflare 网页后台找防火墙菜单放行回调。你的 AI 智能体会自己读取随包携带的 `::ILANG::v5.0` 工程书，调用 Cloudflare 官方 [`cf` CLI](https://developers.cloudflare.com/cf/)（或 Wrangler）自动建好 D1 数据库（`rc_orders`）、R2 存储桶与 `/hooks/*` 回调免拦规则，配好 `SITE_BASE`、`CARD_SKU_MAP`、`ALIPAY_APP_ID` 或 `USDT_TRON_ADDRESS` / `USDT_TON_ADDRESS`，把收银入口（`src/embed.js` `attachRailCheckout`）接回你的前端网站（自动识别并回填 [`templatecopy`](https://templatecopy.com) 的 `src/site.config.ts`），并实测验通 `/api/file/<id>` 未付款 `403` 拦截。
 
 ## 三条收款轨道自由组合（最坏情况当天也能开张收钱）
 

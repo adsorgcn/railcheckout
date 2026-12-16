@@ -2,7 +2,7 @@
 
 **Three payment rails, one zero-dependency Cloudflare Worker. Tell your AI one sentence and it deploys the entire checkout to your own Cloudflare account.**
 
-[![npm version](https://img.shields.io/npm/v/railcheckout?color=10b981&label=npm%20railcheckout)](https://www.npmjs.com/package/railcheckout)
+[![npm version](https://img.shields.io/npm/v/railcheckout?color=10b981&label=npm%20railcheckout%201.1.0)](https://www.npmjs.com/package/railcheckout)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0ea5e9.svg)](LICENSE)
 [![Runtime: Cloudflare Workers + D1 + R2](https://img.shields.io/badge/Runtime-Cloudflare%20Workers%20%2B%20D1-f59e0b)](https://railcheckout.com)
 
@@ -12,7 +12,7 @@
 Add checkout to my site: sell my macOS app for $29.
 ```
 
-You do not configure D1 databases, write SQL migrations, wrap RSA keys, or click through Cloudflare WAF menus by hand. Your coding agent reads the bundled `::ILANG::v5.0` engineering book, runs Cloudflare's [`cf` CLI](https://developers.cloudflare.com/cf/) (or Wrangler), sets up your chosen payment rails, exempts webhook routes from Bot Fight Mode, wires your frontend pay buttons (including [`templatecopy`](https://templatecopy.com) `src/site.config.ts` sites), and verifies `403` download protection end to end.
+You do not configure D1 databases, write SQL migrations, wrap RSA keys, or click through Cloudflare WAF menus by hand. Your coding agent reads the bundled `::ILANG::v5.0` engineering book, runs Cloudflare's [`cf` CLI](https://developers.cloudflare.com/cf/) (or Wrangler), sets up your chosen payment rails (`SITE_BASE`, `CARD_SKU_MAP`, `ALIPAY_APP_ID`, or `USDT_TRON_ADDRESS` / `USDT_TON_ADDRESS`), exempts `/hooks/*` webhook routes from Bot Fight Mode, wires your frontend pay buttons (`attachRailCheckout` in `src/embed.js`, including [`templatecopy`](https://templatecopy.com) `src/site.config.ts` sites), and verifies `403` download protection (`/api/file/<id>`) end to end.
 
 ## Three Payment Rails in One Worker
 

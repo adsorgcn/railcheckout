@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Root verification suite for railcheckout (runs before npm publish & git push):
-// 1. Starter required files & starter 7 real-crypto unit tests pass
+// 1. Starter required files & starter 9 real-crypto unit tests pass
 // 2. Engineering books (books/BOOK.md & starter/AGENTS.md) open/close with marker & match pinned SHA-256
 // 3. DSH Cordis plugin shape: apply(ctx) registers skill + tool, every paginated slice <= 8000 chars, lossless roundtrip, clean disposal
 // 4. CLI (--version, --json, book, init <dir>, non-empty dir refusal)
@@ -30,7 +30,7 @@ const BOOK_MARK = "::ILANG::v5.0::ENGINEERING_BOOK";
 const TRIM = 8192;
 
 // Compute current BOOK.md LF sha256 or verify against pin once locked
-export const EXPECTED_BOOK_SHA256 = "f95e546e3d4eec3dbb0acec2c15b54be639a8c3d10c23786f453ec1621344561";
+export const EXPECTED_BOOK_SHA256 = "379fe744949acc5ec7a07d7f14f11cbbcf5a40af2ac57f5970d445c1136b326a";
 
 const STARTER_REQUIRED = [
   "AGENTS.md",
@@ -41,17 +41,21 @@ const STARTER_REQUIRED = [
   "wrangler.jsonc",
   "schema.sql",
   ".gitignore",
-  "src/crypto.mjs",
-  "src/qr.mjs",
-  "src/products.mjs",
-  "src/notify.mjs",
-  "src/delivery.mjs",
-  "src/widget.js",
-  "src/worker.mjs",
-  "src/rails/creem.mjs",
+  "src/app.mjs",
+  "src/money.mjs",
+  "src/goods.mjs",
+  "src/sign.mjs",
+  "src/store.mjs",
+  "src/pages.mjs",
+  "src/access.mjs",
+  "src/rails/card.mjs",
   "src/rails/alipay.mjs",
   "src/rails/usdt.mjs",
-  "test/three-rail.test.mjs",
+  "src/qr.mjs",
+  "src/notify.mjs",
+  "src/embed.js",
+  "test/rails.test.mjs",
+  "test/fake-d1.mjs",
 ];
 
 let failed = 0;
@@ -91,9 +95,9 @@ await check("starter contains all required three-rail files", () => {
 });
 
 await check("starter cryptographic & three-rail unit tests pass", () => {
-  const r = runNode(["--test", join(root, "starter", "test", "three-rail.test.mjs")]);
+  const r = runNode(["--test", join(root, "starter", "test", "rails.test.mjs")]);
   assert(r.status === 0, `starter tests failed:\n${r.stdout}\n${r.stderr}`);
-  return "7 subtests green";
+  return "9 subtests green";
 });
 
 // 2. Engineering books & manifests

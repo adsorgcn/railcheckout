@@ -5,14 +5,14 @@ whenToUse: "用户说收款、接收款、收银台、接支付、收美元、�
 license: MIT
 metadata:
   author: Eastsoft Inc.
-  version: "1.0.2"
+  version: "1.1.0"
   homepage: https://railcheckout.com
   repository: https://github.com/adsorgcn/railcheckout
 ---
 
 # railcheckout · 一句话接入全球收款
 
-用户说“收款”“接收款”或 add checkout 时，照工程书 RAILCHECKOUT 执行：按用户卖什么和面向哪里的买家选好收款轨道组合，经用户点头后把三轨收银台 starter 拷进空目录，再照 `starter/AGENTS.md` 用 Cloudflare `cf` CLI（或 `wrangler`）全自动建 D1、建 R2、加 `/pay/*` 回调 WAF 免拦规则、部署上线并接回前端网站（支持自动回填 `tplcopy` 站点的 `src/site.config.ts`）。不要丢一串部署命令让人手工敲。
+用户说“收款”“接收款”或 add checkout 时，照工程书 RAILCHECKOUT 执行：按用户卖什么和面向哪里的买家选好收款轨道组合，经用户点头后把三轨收银台 starter 拷进空目录，再照 `starter/AGENTS.md` 用 Cloudflare `cf` CLI（或 `wrangler`）全自动建 D1、建 R2、加 `/hooks/*` 回调 WAF 免拦规则、部署上线并接回前端网站（支持自动回填 `tplcopy` 站点的 `src/site.config.ts`）。不要丢一串部署命令让人手工敲。
 
 ## 工程书在哪
 
@@ -29,7 +29,7 @@ metadata:
 
 1. 听用户一句话说清卖什么、收多少钱；直接给出轨道建议（海外用 Creem + USDT 保底，国内加支付宝，暂时没任何商户号的直接单开零服务器波场/TON 双链 USDT 当天收款），一次只问一件事，等用户点头。
 2. 点头后运行 `npx railcheckout init <目录>`（在 DSH 内用工具目录给的离线 `node` 命令）把 starter 拷进空目录。
-3. 进目录跑 `npm test` 确认 7 项密码学与三轨结算自检全过，随后完整阅读该目录里的 `AGENTS.md`，改好 `src/products.mjs` 与双配置文件。
+3. 进目录跑 `npm test` 确认 9 项密码学与三轨结算自检全过，随后完整阅读该目录里的 `AGENTS.md`，改好 `src/goods.mjs` 与双配置文件（`SITE_BASE`、`ORIGIN_ALLOWLIST`、`CARD_SKU_MAP`、`ALIPAY_CALLBACK_URL` 等）。
 4. 请用户在自己终端完成 Cloudflare 登录授权和对应通道密钥录入（密钥绝不贴进聊天框）；他说好后，你全自动完成建库、灌表、R2 上传、WAF 回调白名单、部署、绑域名、线上 `/health` 与未付款 `403` 验权，并把收银入口接回他的网站。
 
 ## 技能基因

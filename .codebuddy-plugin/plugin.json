@@ -1,6 +1,6 @@
 {
   "name": "railcheckout",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Zero-dependency three-rail checkout for Cloudflare Workers + D1 + R2 (Creem USD, Alipay CNY, and Self-Custody USDT). One sentence for your AI agent to deploy.",
   "author": {
     "name": "Eastsoft Inc.",

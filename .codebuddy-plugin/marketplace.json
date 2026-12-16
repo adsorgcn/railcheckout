@@ -5,13 +5,13 @@
     "url": "https://railcheckout.com"
   },
   "description": "RailCheckout: WorkBuddy 与 CodeBuddy 全球三轨收款技能。说一句“接收款”，AI 自动把海外美元卡（Creem）、国内支付宝直连与自托管双链 USDT 收银台部署到你自己的 Cloudflare。",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "plugins": [
     {
       "name": "railcheckout",
       "source": "./",
       "description": "收款：说一句“接收款”，自动按你的商品配齐海外卡 Creem、国内支付宝或零服务器双链 USDT 收银台，建库、配 WAF 放行回调、发上你自己的 Cloudflare 并接回你的网站。",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "author": {
         "name": "Eastsoft Inc.",
         "url": "https://railcheckout.com"

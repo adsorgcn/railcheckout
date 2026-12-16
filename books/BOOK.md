@@ -33,9 +33,9 @@
 ::MODULE{FLOW|title:一句话接入全球收款}
   [STEP] 1 听用户说卖什么、面向哪里的买家；按 RULE{recommend_rails} 给出最省事的收款轨道组合建议，等用户点头。
   [STEP] 2 确认收银台代码放哪个空目录（默认 ./checkout）；在装了 DSH 插件本机已有包时运行 node <包目录>/bin/railcheckout.mjs init <目录>（离线零网络），否则运行 npx railcheckout init <目录>。
-  [STEP] 3 进该目录运行 node --test test/three-rail.test.mjs 确认本机 7 项密码学与三轨结算自检全绿。
-  [STEP] 4 读该目录里的 AGENTS.md 全文，按用户给的单一商品价格（如 29 刀或 128 元，内核会自动按汇率折算另一币种并 1 比 1 映射 USDT，无需让用户分别手算三个币种）改好 src/products.mjs、cloudflare.config.ts 与 wrangler.jsonc。
-  [STEP] 5 请用户在自己终端完成 cf auth login（或设好 CLOUDFLARE_API_TOKEN 与 CLOUDFLARE_ACCOUNT_ID）及对应通道的 secret put；他说设好后，由你全自动创建 D1 并灌入 schema.sql、按需建 R2 传交付包、给 /pay/* 回调路径加 WAF 免拦规则、部署 Worker 并绑定收银子域名。
+  [STEP] 3 进该目录运行 node --test test/rails.test.mjs 确认本机 9 项密码学与三轨结算自检全绿。
+  [STEP] 4 读该目录里的 AGENTS.md 全文，按用户给的单一商品价格（如 29 刀或 128 元，内核会自动按汇率折算另一币种并 1 比 1 映射 USDT，无需让用户分别手算三个币种）改好 src/goods.mjs、cloudflare.config.ts 与 wrangler.jsonc。
+  [STEP] 5 请用户在自己终端完成 cf auth login（或设好 CLOUDFLARE_API_TOKEN 与 CLOUDFLARE_ACCOUNT_ID）及对应通道的 secret put；他说设好后，由你全自动创建 D1 并灌入 schema.sql、按需建 R2 传交付包、给路径以 /hooks/ 开头的回调加一条 WAF 免拦规则、部署 Worker 并绑定收银子域名。
   [STEP] 6 实测线上 /health 为 200 且未付款下载返回 403；若工作区旁有用户的前端网站（如 tplcopy 站点的 src/site.config.ts），经用户点头后把收银组件或链接自动接好。
 
 ::MODULE{GET|title:npx 无法访问时的兜底取包}

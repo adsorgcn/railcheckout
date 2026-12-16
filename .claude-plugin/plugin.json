@@ -1,7 +1,7 @@
 {
   "name": "railcheckout",
   "displayName": "RailCheckout",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Accept global USD cards (Creem MoR), China Alipay (pure WebCrypto RSA2), and self-custody USDT (zero-VPS Tron/TON or 11-chain BEpusdt) from one zero-dependency Cloudflare Worker + D1 + R2. Tell your AI what you sell and it deploys everything.",
   "author": {
     "name": "Eastsoft Inc.",

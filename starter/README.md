@@ -14,7 +14,7 @@ Do not configure databases, WAF skip rules, or Worker bindings by hand. Open you
 
 > **"Add checkout to my site: sell my macOS app for $29."**
 
-Your agent reads `AGENTS.md`, edits `src/products.mjs`, provisions Cloudflare D1, R2, and WAF webhook skip rules via the `cf` CLI, guides you through setting your local payment secrets without pasting keys into chat, wires the live checkout URL into your frontend (including `templatecopy` `src/site.config.ts` projects), and verifies `403` download gating end to end.
+Your agent reads `AGENTS.md`, edits `src/goods.mjs`, provisions Cloudflare D1 (`rc_orders`), R2, and `/hooks/*` WAF webhook skip rules via the `cf` CLI, guides you through setting your local payment secrets without pasting keys into chat, wires the live checkout URL into your frontend (including `templatecopy` `src/site.config.ts` projects), and verifies `403` download gating end to end.
 
 ## Verify Locally
 
