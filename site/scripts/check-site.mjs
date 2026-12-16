@@ -56,8 +56,18 @@ for (const file of htmlFiles) {
     console.error(`${file}: missing JSON-LD`);
     errors++;
   }
-  if (/[\u2014\u2013]|——/.test(html)) {
-    console.error(`${file}: contains prohibited em/en dash`);
+  if (!file.endsWith("404.html")) {
+    if (!/<link[^>]+hreflang="en"/i.test(html) || !/<link[^>]+hreflang="zh-CN"/i.test(html)) {
+      console.error(`${file}: missing hreflang="en" or hreflang="zh-CN"`);
+      errors++;
+    }
+  }
+  if (/[\u2014\u2013\u300c\u300d]|——/.test(html)) {
+    console.error(`${file}: contains prohibited em/en dash or corner quotes`);
+    errors++;
+  }
+  if (/不是.{0,12}而是|并非.{0,12}而是|赋能|抓手|闭环|痛点|无缝|底层逻辑|护城河|颗粒度|范式/i.test(html)) {
+    console.error(`${file}: contains banned DeAI pattern or buzzword`);
     errors++;
   }
   // Check external anchors have target="_blank" and rel containing noopener

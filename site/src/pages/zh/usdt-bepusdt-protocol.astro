@@ -1,0 +1,34 @@
+---
+import DocLayout from "../../layouts/DocLayout.astro";
+---
+<DocLayout
+  lang="zh"
+  title="自托管双链 USDT 与 BEpusdt 协议 | RailCheckout"
+  description="详解 RailCheckout 双档自托管稳定币轨道：零服务器波场 TRC-20 与电报 TON 链上原子精度核验，以及 11 链 BEpusdt MD5 网关协议。"
+  canonicalPath="/zh/usdt-bepusdt-protocol/"
+>
+  <article class="space-y-7 max-w-3xl">
+    <p class="text-xs font-mono uppercase tracking-widest text-emerald-400">Unstoppable Crypto Rail</p>
+    <h1 class="text-3xl font-bold text-white">自托管 USDT 双档架构：零服务器双链直连与 11 链 BEpusdt 网关</h1>
+    <p class="text-slate-300 leading-relaxed">
+      哪怕出海团队还没注册海外公司、或者中心化支付通道正在人工审核，RailCheckout 的第 3 轨也能保证你的产品当天收全球买家的钱并自动发货，资金分秒不留中间商，直接进你自己的冷钱包。
+    </p>
+
+    <h2 class="text-xl font-bold text-white">第一档：零服务器波场 TRC-20 与电报 TON 链上直连</h2>
+    <ul class="list-disc pl-5 space-y-2 text-slate-300">
+      <li><strong>填地址即开张：</strong>只需配置 <code class="text-white">USDT_TRON_ADDRESS</code>（<code class="text-white">T...</code>）或 <code class="text-white">USDT_TON_ADDRESS</code>（<code class="text-white">UQ...</code>）收款公钥地址，Worker 内绝不触碰任何钱包私钥。</li>
+      <li><strong>原子精度前缀截断匹配：</strong>对齐 BEpusdt 的高精度防丢单准则，对链上 6 位小数最小单位做整数整除截断到美分位，拒绝浮点四舍五入（例如链上到账 <code class="text-white">29.009999</code> 精准命中 <code class="text-white">29.00</code> 订单，<code class="text-white">28.999999</code> 少付直接拒收，且 <code class="text-white">29.00</code> 绝不会吞掉并发的 <code class="text-white">29.01</code> 订单）。</li>
+      <li><strong>零依赖内联 SVG 二维码：</strong><code class="text-white">starter/src/qr.mjs</code> 用纯 JS 实现了符合 ISO/IEC 18004 标准的 GF(256) 里德所罗门纠错二维码生成器，绝不把你的收款地址泄露给任何第三方二维码图片接口。</li>
+    </ul>
+
+    <h2 class="text-xl font-bold text-white">第二档：原生对接 11 链 BEpusdt 自建网关</h2>
+    <p class="text-slate-300 leading-relaxed">
+      对于已部署开源 <a href="https://github.com/v03413/bepusdt" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline">BEpusdt ↗</a> 的团队，只需填入网关地址与密钥，即可一次性解锁波场、TON、Base、Arbitrum、BSC、Polygon、Solana、Ethereum、X-Layer、Plasma 与 Aptos 共 11 条公链的 USDT 与 USDC 收款。RailCheckout 内置的纯 JS RFC 1321 MD5 签名器已与官方测试向量（<code class="text-emerald-300">1cd4b52df5587cfb1968b0c0c6e156cd</code>）逐字节对齐，并严格忽略每分钟一次的 <code class="text-white">status: 1</code> 等待心跳，仅在验签通过且 <code class="text-white">status === 2</code> 时解锁发货。
+    </p>
+
+    <div class="p-5 rounded-xl border border-slate-800 bg-[#0d1117] text-sm text-slate-300">
+      查看自托管稳定币与 Stripe、MoR 平台的完整费率与风控对比：
+      <a href="https://railcheckout.com/zh/stripe-alternative/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline font-semibold">RailCheckout.com/zh/stripe-alternative/ ↗</a>。
+    </div>
+  </article>
+</DocLayout>
