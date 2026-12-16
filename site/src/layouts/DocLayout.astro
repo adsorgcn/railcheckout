@@ -36,6 +36,10 @@ const enUrl = `https://adsorgcn.github.io${base}${enPath}`;
 const zhUrl = `https://adsorgcn.github.io${base}${zhPath}`;
 const switchHref = isZh ? `${base}${enPath}` : `${base}${zhPath}`;
 const mainSiteHome = isZh ? "https://railcheckout.com/zh/" : "https://railcheckout.com/";
+const ogImage = `https://adsorgcn.github.io${base}/og.png`;
+const ogAlt = isZh
+  ? "RailCheckout 开发者与智能体协议参考：Cloudflare Workers 零依赖三轨收银内核"
+  : "RailCheckout Protocol & Agent Reference: Zero-Dependency Three-Rail Cloudflare Workers Checkout";
 
 const navItems = isZh
   ? [
@@ -86,14 +90,24 @@ const defaultSchema = jsonLd ?? {
       )
     }
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
+    <link rel="alternate" type="text/plain" title="llms.txt" href={`${base}/llms.txt`} />
     <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="RailCheckout Spec" />
     <meta property="og:locale" content={isZh ? "zh_CN" : "en_US"} />
+    <meta property="og:locale:alternate" content={isZh ? "en_US" : "zh_CN"} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
     <script type="application/ld+json" set:html={JSON.stringify(defaultSchema)} />
   </head>
   <body class="min-h-screen flex flex-col bg-[#090c10] text-[#e6edf3] antialiased selection:bg-emerald-500/30">
