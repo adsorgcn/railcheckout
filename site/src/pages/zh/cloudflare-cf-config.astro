@@ -1,0 +1,52 @@
+---
+import DocLayout from "../../layouts/DocLayout.astro";
+---
+<DocLayout
+  lang="zh"
+  title="cloudflare.config.ts 与 Cloudflare cf CLI 收银编排规范 | RailCheckout"
+  description="解析 RailCheckout 如何同时携带 cloudflare.config.ts 与 wrangler.jsonc，由智能体调用 cf CLI 自动建 D1、建 R2 并写入 WAF 支付回调免拦规则。"
+  canonicalPath="/zh/cloudflare-cf-config/"
+>
+  <article class="space-y-7 max-w-3xl">
+    <p class="text-xs font-mono uppercase tracking-widest text-emerald-400">Cloudflare CLI Architecture</p>
+    <h1 class="text-3xl font-bold text-white">强类型 cloudflare.config.ts 与 cf CLI 自动化 WAF 回调保护</h1>
+    <p class="text-slate-300 leading-relaxed">
+      传统收银源码要求开发者自己敲一串 Wrangler 命令、从终端表格里手抄 D1 数据库 UUID，再去 Cloudflare 网页后台找开关放行第三方支付回调。
+      <a href="https://railcheckout.com/zh/cloudflare-workers-checkout/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline">RailCheckout 边缘收银架构 ↗</a>
+      原生适配 Cloudflare 面向智能体推出的 <code class="text-white">cf</code> CLI，并同步保留 <code class="text-white">wrangler.jsonc</code> 兼容既有部署流水线。
+    </p>
+
+    <h2 class="text-xl font-bold text-white">1. 双配置文件同步随包发布</h2>
+    <p class="text-slate-300 leading-relaxed">
+      按照 Cloudflare 官方 CLI 规范，<code class="text-white">cf deploy</code> 读取强类型的 <code class="text-white">cloudflare.config.ts</code>（在非交互智能体会话里如果只有 <code class="text-white">wrangler.jsonc</code> 会直接停下提示迁移），而旧版 Wrangler 只认 <code class="text-white">wrangler.jsonc</code>。RailCheckout 出厂即同步带齐两份配置：
+    </p>
+    <pre class="p-4 rounded-xl bg-[#0d1117] border border-slate-800 text-xs text-emerald-300 overflow-x-auto">{`import { bindings, defineConfig, triggers } from "cf/config";
+import * as entrypoint from "./src/worker.mjs" with { type: "cf-worker" };
+
+export default defineConfig(({ mode }) => ({
+  worker: {
+    name: mode === "production" ? "railcheckout-api" : \`railcheckout-api-\${mode}\`,
+    entrypoint,
+    compatibilityDate: "2026-11-01",
+    env: {
+      DB: bindings.d1({ name: "railcheckout-db" }),
+      FILES_BUCKET: bindings.r2({ name: "railcheckout-files" }),
+      CREEM_API_KEY: bindings.secret(),
+      CREEM_WEBHOOK_SECRET: bindings.secret(),
+      TICKET_SECRET: bindings.secret(),
+    },
+    triggers: [triggers.scheduled({ schedule: "*/2 * * * *" })],
+  },
+}));`}</pre>
+
+    <h2 class="text-xl font-bold text-white">2. 自动消除头号丢单隐患：Bot Fight Mode 拦截回调</h2>
+    <p class="text-slate-300 leading-relaxed">
+      当 Creem、支付宝或 BEpusdt 向你的收银域名发送异步服务端 POST 回调时，Cloudflare 默认开启的 Bot Fight Mode 经常把非浏览器请求当成爬虫拦成 HTTP 403，导致买家付了钱却拿不到货。由于 <code class="text-white">cf</code> CLI 以纯 JSON 标准输出暴露了超过 2,900 个官方 API 操作，随包携带的 <code class="text-white">starter/AGENTS.md</code> 会指导你的 AI 智能体自动为 <code class="text-white">/pay/creem/webhook</code>、<code class="text-white">/pay/alipay/notify</code> 与 <code class="text-white">/pay/usdt/notify</code> 三条回调路径添加精准 WAF Skip 豁免规则。
+    </p>
+
+    <div class="p-5 rounded-xl border border-emerald-500/30 bg-emerald-950/20 text-sm text-slate-200">
+      如需对比各收款通道费率及免注册海外公司当天收款方案，请查看
+      <a href="https://railcheckout.com/zh/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline font-semibold">RailCheckout.com 中文主站三轨对比表 ↗</a>。
+    </div>
+  </article>
+</DocLayout>

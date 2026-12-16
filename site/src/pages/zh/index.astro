@@ -1,0 +1,118 @@
+---
+import DocLayout from "../../layouts/DocLayout.astro";
+
+const base = "/railcheckout";
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  name: "RailCheckout",
+  version: "1.0.2",
+  inLanguage: "zh-CN",
+  programmingLanguage: ["JavaScript", "TypeScript", "SQL"],
+  runtimePlatform: "Cloudflare Workers + D1 + R2",
+  codeRepository: "https://github.com/adsorgcn/railcheckout",
+  url: "https://adsorgcn.github.io/railcheckout/zh/",
+  mainEntityOfPage: "https://railcheckout.com/zh/",
+  license: "https://opensource.org/licenses/MIT",
+  description:
+    "由 AI 智能体一句话自动部署的零依赖 Cloudflare Workers + D1 + R2 三轨收银内核（Creem 海外美元卡、纯 WebCrypto 支付宝 RSA2 直连人民币、波场/TON 零服务器自托管 USDT 与 11 链 BEpusdt）。",
+};
+---
+<DocLayout
+  lang="zh"
+  title="RailCheckout 智能体接入与 CLI 协议参考 | Cloudflare Workers 三轨收银内核"
+  description="通过 DeepSeek Harness (DSH)、Claude Code、WorkBuddy、CodeBuddy 与 Cloudflare cf CLI 一句话部署零依赖三轨收银台的底层协议规范。"
+  canonicalPath="/zh/"
+  jsonLd={schema}
+>
+  <div class="space-y-10">
+    <section class="border border-slate-800 rounded-2xl bg-[#0d1117] p-7 sm:p-9">
+      <p class="text-xs font-mono uppercase tracking-widest text-emerald-400">Agent-Native Edge Payment Infrastructure</p>
+      <h1 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-white">
+        对你的 AI 编程智能体说一句话，在 Cloudflare Workers 上跑起三条全球收款轨道
+      </h1>
+      <p class="mt-4 text-slate-300 leading-relaxed max-w-3xl">
+        RailCheckout 将零运行时依赖的 Cloudflare Worker + D1 + R2 三轨收银内核与通过严格语法校验的
+        <code class="text-emerald-300">::ILANG::v5.0</code> 工程书打包在一起。你不用手工敲建库语句或去控制台翻防火墙菜单，只需告诉 AI 你卖什么、报一个基准价，内核会自动完成多币种汇率折算、建库与鉴权验收。如需查看交互式通道费率对比与无公司开张方案，请访问
+        <a href="https://railcheckout.com/zh/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline font-medium">RailCheckout.com 中文主站 ↗</a>。
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href="https://railcheckout.com/zh/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-semibold text-sm hover:bg-emerald-400 transition"
+        >
+          访问 RailCheckout.com 中文主站 ↗
+        </a>
+        <a
+          href="https://github.com/adsorgcn/railcheckout"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-5 py-2.5 rounded-xl border border-slate-700 bg-slate-900 text-slate-200 font-mono text-sm hover:border-slate-500 transition"
+        >
+          npx railcheckout init checkout ↗
+        </a>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold text-white">各主流 AI 智能体一句话接入方式</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="p-5 rounded-xl border border-slate-800 bg-[#0d1117]">
+          <h3 class="font-semibold text-emerald-300 font-mono text-sm">DeepSeek Harness（DSH 原生插件）</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            在 DSH 侧栏添加插件 <code class="text-white">railcheckout</code>，自动注册 <code class="text-white">railcheckout</code> 技能与按 8,000 字无损分页的离线读本工具 <code class="text-white">railcheckout_book</code>，随后直接说：
+          </p>
+          <pre class="mt-3 p-3 rounded-lg bg-black/60 border border-slate-800 text-xs text-emerald-300 overflow-x-auto">接收款：给我的网站加上收款，软件买断 29 刀</pre>
+        </div>
+
+        <div class="p-5 rounded-xl border border-slate-800 bg-[#0d1117]">
+          <h3 class="font-semibold text-sky-300 font-mono text-sm">Claude Code 与 CodeBuddy</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            执行两行插件安装命令后，直接用一句大白话报出商品名与单一定价即可：
+          </p>
+          <pre class="mt-3 p-3 rounded-lg bg-black/60 border border-slate-800 text-xs text-sky-300 overflow-x-auto">/plugin marketplace add adsorgcn/railcheckout
+/plugin install railcheckout@railcheckout</pre>
+        </div>
+
+        <div class="p-5 rounded-xl border border-slate-800 bg-[#0d1117]">
+          <h3 class="font-semibold text-amber-300 font-mono text-sm">Codex、Hermes 与 Gemini CLI</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            把收银台源码一键拷进空目录并在该目录内启动智能体（自动加载内置 <code class="text-white">AGENTS.md</code> 工程书）：
+          </p>
+          <pre class="mt-3 p-3 rounded-lg bg-black/60 border border-slate-800 text-xs text-amber-300 overflow-x-auto">npx railcheckout init checkout</pre>
+        </div>
+
+        <div class="p-5 rounded-xl border border-slate-800 bg-[#0d1117]">
+          <h3 class="font-semibold text-purple-300 font-mono text-sm">Template Copy 静态站自动接线</h3>
+          <p class="mt-2 text-sm text-slate-300">
+            如果你的前端站点用 <a href="https://templatecopy.com/" target="_blank" rel="noopener noreferrer" class="underline text-purple-300">Template Copy ↗</a> 生成，智能体会在收银 Worker 部署完毕后自动识别 <code class="text-white">src/site.config.ts</code> 并回填正式收银地址。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold text-white">底层协议与密码学实现拆解</h2>
+      <div class="grid sm:grid-cols-2 gap-4 text-sm">
+        <a href={`${base}/zh/cloudflare-cf-config/`} class="block p-5 rounded-xl border border-slate-800 bg-[#0d1117] hover:border-emerald-500/60 transition">
+          <h3 class="font-semibold text-white">1. cloudflare.config.ts 与 cf CLI 自动化</h3>
+          <p class="mt-1.5 text-slate-400">强类型声明 D1、R2、密钥绑定与定时扫链任务，并自动写入 /pay/* 回调 WAF Bot Fight Mode 免拦规则。</p>
+        </a>
+        <a href={`${base}/zh/alipay-webcrypto-rsa2/`} class="block p-5 rounded-xl border border-slate-800 bg-[#0d1117] hover:border-emerald-500/60 transition">
+          <h3 class="font-semibold text-white">2. 零 SDK 纯 WebCrypto 支付宝 RSA2</h3>
+          <p class="mt-1.5 text-slate-400">纯内存完成非 Java 原生 PKCS#1 到 PKCS#8 ASN.1 DER 封装、独立无状态预下单票据与 TRADE_CLOSED 全额退款吊销。</p>
+        </a>
+        <a href={`${base}/zh/usdt-bepusdt-protocol/`} class="block p-5 rounded-xl border border-slate-800 bg-[#0d1117] hover:border-emerald-500/60 transition">
+          <h3 class="font-semibold text-white">3. 自托管双链 USDT 与 11 链 BEpusdt 协议</h3>
+          <p class="mt-1.5 text-slate-400">零服务器波场 TRC-20 与电报 TON 链上原子精度前缀截断核验、内置纯 JS SVG 二维码生成与 BEpusdt 官方测试向量对齐。</p>
+        </a>
+        <a href={`${base}/zh/creem-webhook-state-machine/`} class="block p-5 rounded-xl border border-slate-800 bg-[#0d1117] hover:border-emerald-500/60 transition">
+          <h3 class="font-semibold text-white">4. Creem 税务代缴 Webhook 状态机</h3>
+          <p class="mt-1.5 text-slate-400">兼容 whsec_ 前缀的恒定时间 HMAC-SHA256 验签、退款早于成交的乱序竞态保护以及 dispute.created 拒付秒级冻结。</p>
+        </a>
+      </div>
+    </section>
+  </div>
+</DocLayout>

@@ -1,0 +1,37 @@
+---
+import DocLayout from "../../layouts/DocLayout.astro";
+---
+<DocLayout
+  lang="zh"
+  title="Cloudflare Workers 零 SDK 支付宝 RSA2 实现（WebCrypto PKCS#1 封装） | RailCheckout"
+  description="在 Cloudflare Workers V8 隔离环境内用纯 WebCrypto RSASSA-PKCS1-v1_5 实现支付宝开放平台签名验签、PKCS#1 自动转 PKCS#8 与 TRADE_CLOSED 全额退款权限吊销。"
+  canonicalPath="/zh/alipay-webcrypto-rsa2/"
+>
+  <article class="space-y-7 max-w-3xl">
+    <p class="text-xs font-mono uppercase tracking-widest text-emerald-400">WebCrypto Cryptography</p>
+    <h1 class="text-3xl font-bold text-white">告别臃肿 SDK：纯 WebCrypto 实现支付宝 RSA2 签名验签与退款吊销</h1>
+    <p class="text-slate-300 leading-relaxed">
+      支付宝开放平台密钥生成工具默认导出的“非 Java 适用”商户私钥是裸 Base64 <strong>PKCS#1</strong>（<code class="text-white">RSAPrivateKey</code>），而 Cloudflare Workers 内的标准 WebCrypto 接口（<code class="text-white">crypto.subtle.importKey</code>）只接受 <strong>PKCS#8</strong>（<code class="text-white">PrivateKeyInfo</code>）。市面上多数模板为此硬塞几十兆的 Node SDK 和兼容层，拖慢冷启动并增加供应链风险。
+    </p>
+
+    <h2 class="text-xl font-bold text-white">1. 30 行 ASN.1 DER 内存自动封装 PKCS#1 到 PKCS#8</h2>
+    <p class="text-slate-300 leading-relaxed">
+      在 <code class="text-white">starter/src/crypto.mjs</code> 中，RailCheckout 直接在内存里为 PKCS#1 DER 字节串补上包含版本号 <code class="text-white">0</code> 与算法 OID <code class="text-white">1.2.840.113549.1.1.1</code>（<code class="text-white">rsaEncryption</code>）的标准 ASN.1 <code class="text-white">SEQUENCE</code> 外壳。商户从支付宝密钥工具复制出的单行私钥可直接写入 Worker Secret，全程无需手工跑 OpenSSL 转换。
+    </p>
+
+    <h2 class="text-xl font-bold text-white">2. 堵死 TRADE_CLOSED 全额退款白嫖漏洞</h2>
+    <p class="text-slate-300 leading-relaxed">
+      许多简陋的支付宝脚本只监听 <code class="text-white">TRADE_SUCCESS</code>，对 <code class="text-white">TRADE_CLOSED</code> 回调置之不理。一旦买家申请全额退款，D1 里的订单状态依然停留在已付款，买家退完钱还能反复下载 R2 里的付费文件。RailCheckout 严格校验 <code class="text-white">TRADE_CLOSED</code> 与 <code class="text-white">refund_fee</code> 通知签名，一旦全额退款立即将订单原子更新为 <code class="text-white">REFUNDED</code>，后续下载与订单找回瞬间返回 HTTP 403。
+    </p>
+
+    <h2 class="text-xl font-bold text-white">3. 独立 TICKET_SECRET 无状态预下单防刷</h2>
+    <p class="text-slate-300 leading-relaxed">
+      访客点击支付宝付款按钮时，Worker 先用独立 32 字节高熵 <code class="text-white">TICKET_SECRET</code>（严禁复用 RSA 私钥）签发 30 分钟有效的 HMAC-SHA256 预下单票据，只有真人跳转打开确认页时才真正落库 D1，彻底防住爬虫恶意刷爆订单表。
+    </p>
+
+    <div class="p-5 rounded-xl border border-slate-800 bg-[#0d1117] text-sm text-slate-300">
+      了解支付宝直连如何与海外美元卡及自托管 USDT 协同工作，请访问
+      <a href="https://railcheckout.com/zh/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline font-semibold">RailCheckout.com 中文主站 ↗</a>。
+    </div>
+  </article>
+</DocLayout>
