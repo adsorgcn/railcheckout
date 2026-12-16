@@ -1,5 +1,7 @@
 # RailCheckout
 
+![RailCheckout: three payment rails on one Cloudflare Worker](https://raw.githubusercontent.com/adsorgcn/railcheckout/main/site/public/og.png)
+
 **三条全球收款轨道，装进一个零依赖 Cloudflare Worker。不要自己研究部署，直接对你的 AI 说一句话，它替你把整套收银台发到你自己的 Cloudflare 账号上。**
 
 [![npm version](https://img.shields.io/npm/v/railcheckout?color=10b981&label=npm%20railcheckout%201.1.0)](https://www.npmjs.com/package/railcheckout)
@@ -25,6 +27,80 @@
 | **第 3 轨 · 免审自托管 U** | `USDT` / `USDC`（零服务器波场 `TRC-20` + 电报 `TON` 双链直连，或外接 [`BEpusdt`](https://github.com/v03413/bepusdt) 11 链） | 零服务器直查波场与 TON 链上确认 + 原生内联 SVG 二维码收银页，或标准 `BEpusdt` MD5 签名网关 | 30 分钟唯一小数尾数锁（`29.00`、`29.01`）、原子精度前缀截断匹配、后台定时兜底扫链、死锁 `status === 2` 防等待心跳误发货 |
 
 三条轨道共用同一套交付底座：**未付款严格 `403` 拦截的 R2 文件直传下载**、**SaaS / 网页应用权益核验接口**、**按商品严格隔离的免注册单号/链上哈希自助找回**（买低价品绝无法串单解锁高价品），以及 **零元私密赠品链接生成接口**。你只需报一个基准价（美元或人民币），内核自动 1:1 映射 USDT 并按汇率折算另一法币。
+
+## Worker 对外的接口
+
+下面每一条都由 `starter/src/app.mjs` 提供。所有支付平台的回调都收在 `/hooks/` 前缀下，WAF 放行只要一条规则（`starts_with(http.request.uri.path, "/hooks/")`）。
+
+| 方法与路径 | 作用 |
+| :--- | :--- |
+| `GET /health` | 报告哪些轨道已配置（`card`、`alipay`、`usdt`） |
+| `GET /api/quote/<sku>` | 一件商品的实时报价，美元、人民币、USDT 由一个基准价推出 |
+| `POST /api/checkout` | 在一条轨道上开单。请求体 `sku`、`rail`（`card`、`alipay` 或 `usdt`），可选 `orderId`、`key`、`chain` |
+| `POST /hooks/card` | Creem 回调：`checkout.completed`、`refund.created`、`dispute.created` |
+| `GET /card/done` | 卡付款后的回跳页（`o`、`k`） |
+| `GET /alipay/confirm/<id>` | 已签名的支付宝表单，电脑 `PCWEB` 或手机 `WAP`（`s` 为预下单票据） |
+| `POST /hooks/alipay` | 支付宝异步通知：`TRADE_SUCCESS`、`TRADE_FINISHED`、`TRADE_CLOSED` |
+| `GET /alipay/done` | 支付宝付款后的回跳页（`o`、`k`） |
+| `GET /usdt/cashier/<id>` | 自托管 USDT 收银页，内联 SVG 二维码（`k`） |
+| `POST /usdt/switch/<id>` | 待付 USDT 订单在波场与 TON 之间切换（`key`、`chain`） |
+| `POST /usdt/poll/<id>` | 查链上有没有已确认的转账（`k`） |
+| `POST /hooks/usdt` | BEpusdt 网关回调，只认签名的 `status 2` |
+| `GET /usdt/done` | USDT 付款后的回跳页（`o`、`k`） |
+| `GET /api/file/<id>` | 未付款 403 拦截的 R2 下载（`k`） |
+| `GET /api/unlock` | 权益类商品的解锁核验（`o`、`k`、`sku`） |
+| `POST /api/restore` | 凭单号、交易号或链上哈希在同一商品内自助找回。请求体 `sku`、`ref` |
+| `POST /admin/gift` | 开一张零元已付订单并返回访问地址。Bearer `ADMIN_BEARER`。请求体 `sku` |
+| `GET /admin/ledger` | 按商品、轨道、币种、状态分组的账本。Bearer `ADMIN_BEARER` |
+
+## 配置
+
+普通变量写在 `wrangler.jsonc` 和 `cloudflare.config.ts` 里。密钥在你自己的终端用 `cf secret put` 或 `npx wrangler@4 secret put` 录入，不进文件也不进聊天。配了哪条轨道哪条才开。
+
+| 范围 | 变量 | 密钥 |
+| :--- | :--- | :--- |
+| Worker | `SITE_BASE`、`ORIGIN_ALLOWLIST`、`USD_CNY_RATE`（缺省 7.2） | `SIGNING_SECRET`、`ADMIN_BEARER` |
+| 第 1 轨 · Creem | `CARD_MODE`（`test` 或 `live`）、`CARD_SKU_MAP`（SKU 对 `prod_...` 的 JSON） | `CARD_API_KEY`、`CARD_WEBHOOK_SECRET` |
+| 第 2 轨 · 支付宝 | `ALIPAY_APP_ID`、`ALIPAY_GATEWAY_URL`、`ALIPAY_CALLBACK_URL`，可选 `ALIPAY_SELLER_ID` | `ALIPAY_MERCHANT_PRIVATE_KEY`、`ALIPAY_PLATFORM_PUBLIC_KEY` |
+| 第 3 轨 · USDT | `USDT_TRON_ADDRESS`、`USDT_TON_ADDRESS`、`BEPUSDT_URL`、`BEPUSDT_CURRENCIES` | `TRONGRID_API_KEY`、`TONCENTER_API_KEY`、`BEPUSDT_TOKEN` |
+| 提醒（可选） | | `TELEGRAM_BOT_TOKEN`、`TELEGRAM_CHAT_ID` |
+
+绑定：`DB`（D1 数据库 `railcheckout-db`，建表语句在 `starter/schema.sql`）与 `FILES`（R2 存储桶 `railcheckout-files`）。
+
+## 订单生命周期
+
+一张订单是 `rc_orders` 里的一行，只有五种状态。
+
+| 状态 | 进入条件 | 能否访问 |
+| :--- | :--- | :--- |
+| `open` | 开了结账会话或支付宝确认页，30 分钟后过期 | 否 |
+| `paid` | 签名回调、验签通过的支付宝通知或链上已确认的转账原子落账（同一轨道同一外部单号只落一次） | 是 |
+| `frozen` | Creem 报了争议或拒付 | 否 |
+| `refunded` | 退款累计到全额，或支付宝关闭了交易 | 否 |
+| `void` | 会话失败或过期，或支付宝关闭了未付订单 | 否 |
+
+下载与解锁都要求 `paid` 加该订单的访问密钥，比较走恒定时间。找回只在买家指明的商品内查，买低价品的凭证永远解不开高价品；同一 IP 一个 UTC 日内找回失败 20 次即限流。
+
+## 仓库结构
+
+| 路径 | 内容 |
+| :--- | :--- |
+| `starter/` | 你要部署的 Worker：`src/app.mjs`（路由）、`src/rails/`（card、alipay、usdt）、`src/store.mjs`（全部 SQL）、`src/sign.mjs`（WebCrypto RSA2、HMAC、MD5、票据）、`src/money.mjs`、`src/goods.mjs`（商品）、`src/pages.mjs`（中英页面）、`src/access.mjs`（下载、解锁、找回、赠送）、`src/embed.js`（前端挂件）、`schema.sql`、`cloudflare.config.ts`、`wrangler.jsonc`、`AGENTS.md`、`test/` |
+| `books/BOOK.md` | 你的智能体照着执行的 `::ILANG::v5.0` 工程书 |
+| `skills/railcheckout/` | 给 DeepSeek Harness、Claude Code、WorkBuddy、CodeBuddy 的技能 |
+| `lib/`、`bin/`、`cordis.patch.yml` | DeepSeek Harness 插件入口与 `railcheckout` 命令行 |
+| `site/` | 伴生协议站 adsorgcn.github.io/railcheckout |
+
+## 本地开发与测试
+
+```bash
+npx railcheckout init my-checkout   # 把 starter 拷进空文件夹
+cd my-checkout && npm test           # 9 条测试：真 RSA-2048 与 HMAC 密钥、内存 D1、三条轨道
+npx railcheckout --json              # 三条轨道的 JSON 摘要
+npx railcheckout book                # 打印工程书
+```
+
+改动记录见 [CHANGELOG.md](CHANGELOG.md)。从 1.0.x 升级：重建 D1 表，按上表设置改名后的变量与密钥，WAF 规则换成 `/hooks/` 前缀，前端改调 `src/embed.js` 的 `attachRailCheckout`。
 
 ## 一句话交给你的 AI 部署
 

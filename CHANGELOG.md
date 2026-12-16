@@ -2,7 +2,15 @@
 
 ## 1.1.0 (2026-12-16)
 
-- 收银核心按行为规格重写，路由、环境变量与 D1 表名（`rc_orders`、`rc_events`、`rc_refunds`、`rc_restore_misses`）全部换新，所有异步回调统一收敛到 `/hooks/*` 前缀；从旧版迁移需重建 D1 表与环境变量。
+- Checkout core rewritten from a behavioral specification. Routes, environment variables and D1 tables are all new; the three rails, the 403-gated delivery, product-isolated recovery and gift links behave as before.
+- Provider callbacks now share one prefix: `/hooks/card`, `/hooks/alipay`, `/hooks/usdt`, so a single WAF skip rule covers them.
+- Routes: `/api/quote/<sku>`, `/api/checkout`, `/api/file/<id>`, `/api/unlock`, `/api/restore`, `/admin/gift`, `/admin/ledger`, `/card/done`, `/alipay/confirm/<id>`, `/alipay/done`, `/usdt/cashier/<id>`, `/usdt/switch/<id>`, `/usdt/poll/<id>`, `/usdt/done`.
+- Variables renamed: `SITE_BASE`, `ORIGIN_ALLOWLIST`, `SIGNING_SECRET`, `ADMIN_BEARER`, `CARD_MODE`, `CARD_API_KEY`, `CARD_WEBHOOK_SECRET`, `CARD_SKU_MAP`, `ALIPAY_GATEWAY_URL`, `ALIPAY_CALLBACK_URL`, `ALIPAY_MERCHANT_PRIVATE_KEY`, `ALIPAY_PLATFORM_PUBLIC_KEY`. USDT and Telegram names are unchanged.
+- D1 tables `rc_orders`, `rc_events`, `rc_refunds`, `rc_restore_misses`; order states `open`, `paid`, `frozen`, `refunded`, `void`.
+- Modules: `app.mjs` (router and URL builder), `store.mjs` (all SQL), `sign.mjs`, `money.mjs`, `goods.mjs`, `pages.mjs` (one light-theme bilingual renderer), `access.mjs`, `embed.js` (`attachRailCheckout`), `rails/card.mjs`, `rails/alipay.mjs`, `rails/usdt.mjs`.
+- Tests: nine integration tests with an in-memory D1 double and real RSA-2048 keys (`starter/test/rails.test.mjs`).
+- Migration from 1.0.x: recreate the D1 schema, set the renamed variables and secrets, move the WAF rule to the `/hooks/` prefix, and call `attachRailCheckout` on the frontend.
+- 中文：收银核心按行为规格重写，路由、环境变量与 D1 表名全部换新，回调统一收在 `/hooks/` 前缀下；从 1.0.x 迁移需重建 D1 表与变量，WAF 规则改成 `/hooks/` 前缀。
 
 ## 1.0.2 (2026-12-15)
 
