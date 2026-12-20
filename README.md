@@ -6,6 +6,7 @@
 
 [![npm version](https://img.shields.io/npm/v/railcheckout?color=10b981&label=npm%20railcheckout%201.1.0)](https://www.npmjs.com/package/railcheckout)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0ea5e9.svg)](LICENSE)
+[![iLang in use](https://ilang.ai/api/pulse-badge)](https://ilang.ai/pulse/)
 [![Runtime: Cloudflare Workers + D1 + R2](https://img.shields.io/badge/Runtime-Cloudflare%20Workers%20%2B%20D1-f59e0b)](https://railcheckout.com)
 
 [Website](https://railcheckout.com) · [Agent Quickstart](https://adsorgcn.github.io/railcheckout/) · [npm](https://www.npmjs.com/package/railcheckout) · [简体中文](README.zh.md)
