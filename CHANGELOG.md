@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 (2026-12-28)
+
+- `engines.dsh` drops the `<0.3.0` ceiling: the range is now `>=0.2.1-rc.5`. DeepSeek Harness 0.3.0 and later, including 0.4.0-rc.1, refused to install the previous range; the host evaluates ranges with includePrerelease, so the open range admits prereleases too. Code, bundled book and skill are unchanged.
+- 中文：engines.dsh 去掉上限：`>=0.2.1-rc.5 <0.3.0` 改为 `>=0.2.1-rc.5`。DeepSeek Harness 0.3.0 起的版本（含 0.4.0-rc.1）此前被兼容性检查拒装，宿主按 includePrerelease 判范围，去掉上限后预发布版也能装。代码、随带的书和技能都不变。
+
 ## 1.1.0 (2026-12-16)
 
 - Checkout core rewritten from a behavioral specification. Routes, environment variables and D1 tables are all new; the three rails, the 403-gated delivery, product-isolated recovery and gift links behave as before.

@@ -4,7 +4,7 @@
 
 **三条全球收款轨道，装进一个零依赖 Cloudflare Worker。不要自己研究部署，直接对你的 AI 说一句话，它替你把整套收银台发到你自己的 Cloudflare 账号上。**
 
-[![npm version](https://img.shields.io/npm/v/railcheckout?color=10b981&label=npm%20railcheckout%201.1.0)](https://www.npmjs.com/package/railcheckout)
+[![npm version](https://img.shields.io/npm/v/railcheckout?color=10b981&label=npm%20railcheckout%201.1.1)](https://www.npmjs.com/package/railcheckout)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0ea5e9.svg)](LICENSE)
 [![Runtime: Cloudflare Workers + D1 + R2](https://img.shields.io/badge/Runtime-Cloudflare%20Workers%20%2B%20D1-f59e0b)](https://railcheckout.com)
 

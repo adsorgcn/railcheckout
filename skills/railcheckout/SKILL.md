@@ -5,7 +5,7 @@ whenToUse: "用户说收款、接收款、收银台、接支付、收美元、�
 license: MIT
 metadata:
   author: Eastsoft Inc.
-  version: "1.1.0"
+  version: "1.1.1"
   homepage: https://railcheckout.com
   repository: https://github.com/adsorgcn/railcheckout
 ---
